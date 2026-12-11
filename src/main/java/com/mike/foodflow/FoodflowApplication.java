@@ -4,6 +4,11 @@ import com.mike.foodflow.model.ComboSet;
 import com.mike.foodflow.model.Dish;
 import com.mike.foodflow.model.Drink;
 import com.mike.foodflow.model.MenuItem;
+import com.mike.foodflow.observer.EmailNotifier;
+import com.mike.foodflow.observer.KitchenDisplay;
+import com.mike.foodflow.observer.OrderEventPublisher;
+import com.mike.foodflow.observer.SmsNotifier;
+import com.mike.foodflow.service.OrderService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -40,6 +45,13 @@ public class FoodflowApplication {
 
         System.out.println(kidsSet.getDescription());
         System.out.println(kidsSet.getPrice());
+
+        OrderEventPublisher publisher = new OrderEventPublisher();
+        publisher.addObserver(new EmailNotifier());
+        publisher.addObserver(new SmsNotifier());
+        publisher.addObserver(new KitchenDisplay());
+
+        OrderService orderService = new OrderService(publisher);
 
 
 

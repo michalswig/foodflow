@@ -74,5 +74,9 @@ public class Order {
         }
     }
 
+    public OrderStatus getStatus(){
+        return this.status;
+    }
+
 }
 
