@@ -34,10 +34,6 @@ public class Order {
         }
     }
 
-    public Long getId(){
-        return this.id;
-    }
-
     public BigDecimal getCheck() {
         return items.stream()
                 .map(x -> x.menuItem().getPrice().multiply(BigDecimal.valueOf(x.quantity())))
@@ -90,6 +86,24 @@ public class Order {
     public OrderStatus getStatus() {
         return this.status;
     }
+    public Long getId(){
+        return this.id;
+    }
 
+    public List<OrderItem> getItems() {
+        return items;
+    }
+
+    public DiscountPolicy getDiscountPolicy() {
+        return discountPolicy;
+    }
+
+    public DeliveryMethod getDeliveryMethod() {
+        return deliveryMethod;
+    }
+
+    public OrderState getState() {
+        return state;
+    }
 }
 

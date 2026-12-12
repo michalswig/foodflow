@@ -1,18 +1,15 @@
 package com.mike.foodflow;
 
-import com.mike.foodflow.model.ComboSet;
-import com.mike.foodflow.model.Dish;
-import com.mike.foodflow.model.Drink;
-import com.mike.foodflow.model.MenuItem;
-import com.mike.foodflow.observer.EmailNotifier;
-import com.mike.foodflow.observer.KitchenDisplay;
-import com.mike.foodflow.observer.OrderEventPublisher;
-import com.mike.foodflow.observer.SmsNotifier;
-import com.mike.foodflow.service.OrderService;
+import com.mike.foodflow.delivery.Courier;
+import com.mike.foodflow.delivery.DeliveryMethod;
+import com.mike.foodflow.discount.DiscountPolicy;
+import com.mike.foodflow.discount.HappyHoursDiscount;
+import com.mike.foodflow.model.*;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,36 +18,21 @@ public class FoodflowApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(FoodflowApplication.class, args);
+
         MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
-        MenuItem greensDish = new Dish("Greens", BigDecimal.valueOf(20), true);
-        MenuItem steakDish = new Dish("Steak", BigDecimal.valueOf(70), false);
-
         MenuItem colaDrink = new Drink("Cola", BigDecimal.valueOf(70), 300);
-        MenuItem waterDrink = new Drink("Water", BigDecimal.valueOf(20), 250);
-        MenuItem wineDrink = new Drink("Wine", BigDecimal.valueOf(170), 750);
+        MenuItem comboSet = new ComboSet(List.of(chickenDish, colaDrink));
 
-        MenuItem comboSet = new ComboSet(List.of(colaDrink, greensDish));
+        OrderItem chickens = new OrderItem(chickenDish, 3);
+        OrderItem colas = new OrderItem(colaDrink, 2);
+        OrderItem combosets = new OrderItem(comboSet, 2);
 
-        List<MenuItem> order = new ArrayList<>();
-        order.add(chickenDish);
-        order.add(greensDish);
-        order.add(colaDrink);
-        order.add(steakDish);
-        order.add(greensDish);
-        order.add(waterDrink);
-        order.add(wineDrink);
-        order.add(comboSet);
+        DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), Clock.systemDefaultZone());
+        DeliveryMethod delivery = new Courier();
 
-        MenuItem kidsSet = new ComboSet(order);
-
-        System.out.println(kidsSet.getDescription());
-        System.out.println(kidsSet.getPrice());
-
-        OrderEventPublisher publisher = new OrderEventPublisher();
-        publisher.addObserver(new EmailNotifier());
-        publisher.addObserver(new SmsNotifier());
-        publisher.addObserver(new KitchenDisplay());
-
+        Order order = new Order(List.of(chickens, colas, combosets), discount, delivery);
+        BigDecimal discountBonus = discount.apply(order);
+        BigDecimal deliveryCost = delivery.getCost(order);
 
 
 
