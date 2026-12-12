@@ -1,27 +1,27 @@
 package com.mike.foodflow.service;
 
+import com.mike.foodflow.calculator.PriceCalculator;
 import com.mike.foodflow.discount.DiscountPolicy;
 import com.mike.foodflow.enums.OrderStatus;
 import com.mike.foodflow.model.Order;
 import com.mike.foodflow.observer.OrderEventPublisher;
+import com.mike.foodflow.observer.OrderObserver;
+import com.mike.foodflow.repository.OrderRepository;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class OrderService {
 
-    private final OrderEventPublisher publisher;
+    private final OrderRepository repository;
+    private final PriceCalculator calculator;
+    private final List<OrderObserver> observers;
 
-    public OrderService(OrderEventPublisher publisher) {
-        this.publisher = publisher;
+    public OrderService(OrderRepository repository, PriceCalculator calculator, List<OrderObserver> observers) {
+        this.repository = repository;
+        this.calculator = calculator;
+        this.observers = observers;
     }
 
-    public BigDecimal processOrder(DiscountPolicy policy, Order order){
-        return policy.apply(order);
-    }
-    public void changeOrderStatus(Order order, OrderStatus newStatus){
-        OrderStatus oldStatus = order.getStatus();
-        order.changeState(newStatus);
-        publisher.notifyObservers(order, oldStatus, newStatus);
-    }
 
 }

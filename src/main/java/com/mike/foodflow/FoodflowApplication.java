@@ -51,8 +51,6 @@ public class FoodflowApplication {
         publisher.addObserver(new SmsNotifier());
         publisher.addObserver(new KitchenDisplay());
 
-        OrderService orderService = new OrderService(publisher);
-
 
 
 

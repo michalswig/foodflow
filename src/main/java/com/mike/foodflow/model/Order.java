@@ -11,6 +11,7 @@ import java.util.List;
 
 public class Order {
 
+    private Long id;
     private final List<OrderItem> items;
     private final DiscountPolicy discountPolicy;
     private final DeliveryMethod deliveryMethod;
@@ -23,6 +24,18 @@ public class Order {
         this.deliveryMethod = deliveryMethod;
         this.status = OrderStatus.NEW;
         this.state = new NewState();
+    }
+
+    public void assignId(Long id) {
+        if (this.id == null && id != null) {
+            this.id = id;
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public Long getId(){
+        return this.id;
     }
 
     public BigDecimal getCheck() {
@@ -74,7 +87,7 @@ public class Order {
         }
     }
 
-    public OrderStatus getStatus(){
+    public OrderStatus getStatus() {
         return this.status;
     }
 
