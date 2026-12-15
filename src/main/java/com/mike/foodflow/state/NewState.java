@@ -10,6 +10,18 @@ public class NewState implements OrderState {
 
     @Override
     public OrderState nextState(OrderStatus newStatus) {
-        return new PaidState();
+        if (newStatus == OrderStatus.PAID) {
+            return new PaidState();
+        } else if (newStatus == OrderStatus.CANCELLED) {
+            return new CancelledState();
+        } else {
+            throw new IllegalStateException("no new status available");
+        }
     }
+
+    @Override
+    public OrderStatus getNextStatus() {
+        throw new IllegalStateException("no next status available");
+    }
+
 }

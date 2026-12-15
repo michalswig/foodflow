@@ -31,7 +31,7 @@ class InMemoryOrderTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
         DeliveryMethod deliveryMethod = new Drone();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         InMemoryOrder repo = new InMemoryOrder();
@@ -61,7 +61,7 @@ class InMemoryOrderTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
         DeliveryMethod deliveryMethod = new Drone();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         InMemoryOrder repo = new InMemoryOrder();

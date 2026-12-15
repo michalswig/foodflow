@@ -12,4 +12,9 @@ public class InDeliveryState implements OrderState {
     public OrderState nextState(OrderStatus newStatus) {
         return new DeliveredState();
     }
+
+    @Override
+    public OrderStatus getNextStatus() {
+        return OrderStatus.DELIVERED;
+    }
 }

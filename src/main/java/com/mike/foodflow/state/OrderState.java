@@ -6,4 +6,6 @@ public interface OrderState {
     boolean canTransitionTo(OrderStatus status);
 
     OrderState nextState(OrderStatus newStatus);
+
+    OrderStatus getNextStatus();
 }

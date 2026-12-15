@@ -83,6 +83,10 @@ public class Order {
         }
     }
 
+    public OrderStatus getNextStatus(){
+        return this.state.getNextStatus();
+    }
+
     public OrderStatus getStatus() {
         return this.status;
     }

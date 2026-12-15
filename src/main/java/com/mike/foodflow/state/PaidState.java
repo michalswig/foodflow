@@ -12,4 +12,9 @@ public class PaidState implements OrderState {
     public OrderState nextState(OrderStatus newStatus) {
         return new InPreparationState();
     }
+
+    @Override
+    public OrderStatus getNextStatus() {
+        return OrderStatus.IN_PREPARATION;
+    }
 }

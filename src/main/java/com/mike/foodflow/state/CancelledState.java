@@ -12,4 +12,9 @@ public class CancelledState implements OrderState{
     public OrderState nextState(OrderStatus newStatus) {
         throw new IllegalStateException("Invalid status change");
     }
+
+    @Override
+    public OrderStatus getNextStatus() {
+        throw new IllegalStateException("Order has no next status");
+    }
 }
