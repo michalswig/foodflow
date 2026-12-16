@@ -8,4 +8,6 @@ public interface DeliveryMethod {
     BigDecimal getCost(Order order);
 
     int getEstimatedMinutes();
+
+    boolean supportsCashPayment();
 }

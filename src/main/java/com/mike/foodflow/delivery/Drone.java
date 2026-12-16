@@ -16,6 +16,11 @@ public class Drone implements DeliveryMethod, Trackable {
     }
 
     @Override
+    public boolean supportsCashPayment() {
+        return false;
+    }
+
+    @Override
     public void getTrackingInfo() {
 
     }

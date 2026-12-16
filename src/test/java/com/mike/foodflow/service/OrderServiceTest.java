@@ -1,8 +1,10 @@
 package com.mike.foodflow.service;
 
 import com.mike.foodflow.calculator.PriceCalculator;
+import com.mike.foodflow.delivery.Courier;
 import com.mike.foodflow.delivery.DeliveryMethod;
 import com.mike.foodflow.delivery.Drone;
+import com.mike.foodflow.delivery.Pickup;
 import com.mike.foodflow.discount.DiscountPolicy;
 import com.mike.foodflow.discount.HappyHoursDiscount;
 import com.mike.foodflow.enums.OrderStatus;
@@ -81,7 +83,7 @@ class OrderServiceTest {
                 ZoneOffset.UTC
         );
         DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
-        DeliveryMethod deliveryMethod = new Drone();
+        DeliveryMethod deliveryMethod = new Pickup();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         Order savedOrder = orderService.placeOrder(order);
         //When
@@ -121,12 +123,30 @@ class OrderServiceTest {
                 ZoneOffset.UTC
         );
         DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
-        DeliveryMethod deliveryMethod = new Drone();
+        DeliveryMethod deliveryMethod = new Pickup();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         Order savedOrder = orderService.placeOrder(order);
         orderService.checkout(savedOrder.getId(), new CashPayment());
         //When, Then
         assertThrows(IllegalStateException.class, () -> orderService.checkout(savedOrder.getId(), new CashPayment()));
+    }
+
+    @Test
+    void shouldRejectCashPaymentWithCourierDelivery() {
+        //Given
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
+        List<OrderItem> items = List.of(new OrderItem(chickenDish, 2));
+        Clock clock = Clock.fixed(
+                Instant.parse("2026-12-12T16:00:00Z"),
+                ZoneOffset.UTC
+        );
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
+        DeliveryMethod deliveryMethod = new Courier();
+        Order order = new Order(items, discountPolicy, deliveryMethod);
+        Order savedOrder = orderService.placeOrder(order);
+        //When, Then
+        assertThrows(IllegalArgumentException.class, () -> orderService.checkout(savedOrder.getId(), new CashPayment()));
+        assertEquals(OrderStatus.NEW, savedOrder.getStatus());
     }
 
 }

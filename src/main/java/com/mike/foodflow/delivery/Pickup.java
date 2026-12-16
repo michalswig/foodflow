@@ -14,4 +14,9 @@ public class Pickup implements DeliveryMethod {
     public int getEstimatedMinutes() {
         return 0;
     }
+
+    @Override
+    public boolean supportsCashPayment() {
+        return true;
+    }
 }

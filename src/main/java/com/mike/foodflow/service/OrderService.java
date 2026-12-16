@@ -35,6 +35,11 @@ public class OrderService {
         if (order.getStatus() != OrderStatus.NEW) {
             throw new IllegalStateException("wrong status");
         }
+        if (!paymentMethod.supports(order.getDeliveryMethod())) {
+            throw new IllegalArgumentException(
+                    "Payment method is not compatible with delivery method"
+            );
+        }
         BigDecimal totalPrice = calculator.calculate(order);
         PaymentResult paymentResult = paymentMethod.pay(totalPrice);
         if (paymentResult.isSuccess()) {

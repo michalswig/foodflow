@@ -1,5 +1,6 @@
 package com.mike.foodflow.payment;
 
+import com.mike.foodflow.delivery.DeliveryMethod;
 import com.mike.foodflow.model.PaymentResult;
 
 import java.math.BigDecimal;
@@ -18,6 +19,11 @@ public class BlikPayment implements PaymentMethod {
     @Override
     public PaymentResult pay(BigDecimal amount) {
         return new PaymentResult(amount.compareTo(BigDecimal.ZERO) > 0 && Objects.equals(code, "123456"));
+    }
+
+    @Override
+    public boolean supports(DeliveryMethod deliveryMethod) {
+        return true;
     }
 
 }
