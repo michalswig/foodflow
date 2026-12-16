@@ -1,10 +1,19 @@
 package com.mike.foodflow;
 
+import com.mike.foodflow.calculator.PriceCalculator;
 import com.mike.foodflow.delivery.Courier;
 import com.mike.foodflow.delivery.DeliveryMethod;
 import com.mike.foodflow.discount.DiscountPolicy;
 import com.mike.foodflow.discount.HappyHoursDiscount;
 import com.mike.foodflow.model.*;
+import com.mike.foodflow.observer.EmailNotifier;
+import com.mike.foodflow.observer.KitchenDisplay;
+import com.mike.foodflow.observer.OrderObserver;
+import com.mike.foodflow.observer.SmsNotifier;
+import com.mike.foodflow.printer.ReceiptPrinter;
+import com.mike.foodflow.repository.InMemoryOrder;
+import com.mike.foodflow.repository.OrderRepository;
+import com.mike.foodflow.service.OrderService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -31,9 +40,15 @@ public class FoodflowApplication {
         DeliveryMethod delivery = new Courier();
 
         Order order = new Order(List.of(chickens, colas, combosets), discount, delivery);
-        BigDecimal discountBonus = discount.apply(order);
-        BigDecimal deliveryCost = delivery.getCost(order);
+        OrderRepository repo = new InMemoryOrder();
+        PriceCalculator calculator = new PriceCalculator();
+        List<OrderObserver> observers = List.of(new EmailNotifier(), new KitchenDisplay(), new SmsNotifier());
+        OrderService service = new OrderService(repo, calculator, observers);
+        Order placeOrder = service.placeOrder(order);
 
+
+        ReceiptPrinter printer = new ReceiptPrinter(calculator);
+        printer.printReceipt(placeOrder);
 
 
     }
