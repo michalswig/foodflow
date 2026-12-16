@@ -17,7 +17,7 @@ public class ComboSet extends MenuItem {
         for (MenuItem menuItem : menuList) {
             price = price.add(menuItem.getPrice());
         }
-        return price.multiply(BigDecimal.valueOf(1.15));
+        return price.multiply(BigDecimal.valueOf(0.85));
     }
 
     @Override

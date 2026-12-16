@@ -43,7 +43,7 @@ class PriceCalculatorTest {
         DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), clock);
         Order order = new Order(orderItems, discount, delivery);
         //When, Then
-        Assertions.assertEquals(0, BigDecimal.valueOf(486.5).compareTo(calculator.calculate(order)));
+        Assertions.assertEquals(0, BigDecimal.valueOf(423.5).compareTo(calculator.calculate(order)));
     }
 
     @Test
@@ -57,8 +57,7 @@ class PriceCalculatorTest {
         DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), clock);
         Order order = new Order(orderItems, discount, delivery);
         //When, Then
-        Assertions.assertEquals(0, BigDecimal.valueOf(413.5250).compareTo(calculator.calculate(order)));
-    }
+        Assertions.assertEquals(0, BigDecimal.valueOf(359.975).compareTo(calculator.calculate(order)));    }
 
     @Test
     void shouldCalculatePriceDuringHappyHoursWithPaidDelivery() {
@@ -71,7 +70,6 @@ class PriceCalculatorTest {
         DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), clock);
         Order order = new Order(orderItems, discount, delivery);
         //When, Then
-        Assertions.assertEquals(0, BigDecimal.valueOf(428.5250).compareTo(calculator.calculate(order)));
-    }
+        Assertions.assertEquals(0, BigDecimal.valueOf(374.975).compareTo(calculator.calculate(order)));    }
 
 }
