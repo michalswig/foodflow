@@ -8,7 +8,12 @@ import java.math.BigDecimal;
 public class CashPayment implements PaymentMethod {
     @Override
     public PaymentResult pay(BigDecimal amount) {
-        return new PaymentResult(amount.compareTo(BigDecimal.ZERO) > 0);
+        if (amount.compareTo(BigDecimal.ZERO) > 0) {
+            return new PaymentResult(true, "Payment successful");
+        } else {
+            return new PaymentResult(false, "Invalid payment amount");
+        }
+
     }
 
     @Override

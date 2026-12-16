@@ -4,26 +4,30 @@ import com.mike.foodflow.delivery.DeliveryMethod;
 import com.mike.foodflow.model.PaymentResult;
 
 import java.math.BigDecimal;
-import java.util.Objects;
 
 public class BlikPayment implements PaymentMethod {
     private final String code;
 
     public BlikPayment(String code) {
         if (code == null || !code.matches("\\d{6}")) {
-            throw new IllegalArgumentException("Code should has 6 digits");
+            throw new IllegalArgumentException("Code must contain exactly 6 digits");
         }
         this.code = code;
     }
 
     @Override
     public PaymentResult pay(BigDecimal amount) {
-        return new PaymentResult(amount.compareTo(BigDecimal.ZERO) > 0 && Objects.equals(code, "123456"));
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            return new PaymentResult(false, "Invalid payment amount");
+        }
+        if (!"123456".equals(code)) {
+            return new PaymentResult(false, "Invalid BLIK code");
+        }
+        return new PaymentResult(true, "Payment successful");
     }
 
     @Override
     public boolean supports(DeliveryMethod deliveryMethod) {
         return true;
     }
-
 }
