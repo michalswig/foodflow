@@ -1,5 +1,6 @@
 package com.mike.foodflow;
 
+import com.mike.foodflow.calculator.DefaultPriceCalculator;
 import com.mike.foodflow.calculator.PriceCalculator;
 import com.mike.foodflow.delivery.Courier;
 import com.mike.foodflow.delivery.DeliveryMethod;
@@ -19,7 +20,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.math.BigDecimal;
 import java.time.Clock;
-import java.util.ArrayList;
 import java.util.List;
 
 @SpringBootApplication
@@ -41,7 +41,7 @@ public class FoodflowApplication {
 
         Order order = new Order(List.of(chickens, colas, combosets), discount, delivery);
         OrderRepository repo = new InMemoryOrder();
-        PriceCalculator calculator = new PriceCalculator();
+        PriceCalculator calculator = new DefaultPriceCalculator();
         List<OrderObserver> observers = List.of(new EmailNotifier(), new KitchenDisplay(), new SmsNotifier());
         OrderService service = new OrderService(repo, calculator, observers);
         Order placeOrder = service.placeOrder(order);

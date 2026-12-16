@@ -16,13 +16,13 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 
-class PriceCalculatorTest {
-    private PriceCalculator calculator;
+class DefaultPriceCalculatorTest {
+    private DefaultPriceCalculator calculator;
     private List<OrderItem> orderItems;
 
     @BeforeEach
     void setUp(){
-        calculator = new PriceCalculator();
+        calculator = new DefaultPriceCalculator();
         MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
         MenuItem colaDrink = new Drink("Cola", BigDecimal.valueOf(70), 300);
         MenuItem comboSet = new ComboSet(List.of(chickenDish, colaDrink));

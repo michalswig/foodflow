@@ -1,6 +1,6 @@
 package com.mike.foodflow.service;
 
-import com.mike.foodflow.calculator.PriceCalculator;
+import com.mike.foodflow.calculator.DefaultPriceCalculator;
 import com.mike.foodflow.delivery.Courier;
 import com.mike.foodflow.delivery.DeliveryMethod;
 import com.mike.foodflow.delivery.Drone;
@@ -33,14 +33,14 @@ import static org.junit.jupiter.api.Assertions.*;
 class OrderServiceTest {
 
     private OrderRepository repository;
-    private PriceCalculator calculator;
+    private DefaultPriceCalculator calculator;
     private List<OrderObserver> observers;
     private OrderService orderService;
 
     @BeforeEach
     void setUp() {
         repository = new InMemoryOrder();
-        calculator = new PriceCalculator();
+        calculator = new DefaultPriceCalculator();
         observers = new ArrayList<>();
         orderService = new OrderService(repository, calculator, observers);
     }

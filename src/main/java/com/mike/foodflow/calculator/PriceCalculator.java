@@ -4,12 +4,6 @@ import com.mike.foodflow.model.Order;
 
 import java.math.BigDecimal;
 
-public class PriceCalculator {
-
-    public BigDecimal calculate(Order order) {
-        BigDecimal deliveryCost = order.getDeliveryMethod().getCost(order);
-        BigDecimal discount = order.getDiscountPolicy().apply(order);
-        return order.getCheck().subtract(discount).add(deliveryCost);
-    }
-
+public interface PriceCalculator {
+    BigDecimal calculate(Order order);
 }
