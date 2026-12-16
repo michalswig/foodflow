@@ -13,7 +13,7 @@ public class FixedAmountDiscount implements DiscountPolicy {
 
     @Override
     public BigDecimal apply(Order order) {
-        return order.getCheck().subtract(amount);
+        return order.getCheck().min(amount);
     }
 
 }

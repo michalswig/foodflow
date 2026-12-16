@@ -36,7 +36,7 @@ public class FoodflowApplication {
         OrderItem colas = new OrderItem(colaDrink, 2);
         OrderItem combosets = new OrderItem(comboSet, 2);
 
-        DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), Clock.systemDefaultZone());
+        DiscountPolicy discount = new HappyHoursDiscount(Clock.systemDefaultZone());
         DeliveryMethod delivery = new Courier();
 
         Order order = new Order(List.of(chickens, colas, combosets), discount, delivery);

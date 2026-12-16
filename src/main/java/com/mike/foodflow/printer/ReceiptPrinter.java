@@ -19,12 +19,9 @@ public class ReceiptPrinter {
             System.out.println("ilość: " + item.quantity() + "szt. Opis dania: " + item.menuItem().getDescription() + " cena: " + item.menuItem().getPrice().multiply(BigDecimal.valueOf(item.quantity())));
         }
         BigDecimal totalPrice = calculator.calculate(order);
-
         System.out.println("Suma produktów: " + order.getCheck() + " zł");
-        System.out.println("Rabat " + order.getCheck().subtract(order.getDiscountPolicy().apply(order)) + " zł");
+        System.out.println("Rabat " + order.getDiscountPolicy().apply(order) + " zł");
         System.out.println("Koszt dostawy " + order.getDeliveryMethod().getCost(order) + " zł");
         System.out.println("Do zapłaty: " + totalPrice + " zł");
-
-
     }
 }

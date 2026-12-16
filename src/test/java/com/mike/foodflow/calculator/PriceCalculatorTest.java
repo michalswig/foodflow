@@ -40,10 +40,10 @@ class PriceCalculatorTest {
                 Instant.parse("2026-12-12T22:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), clock);
+        DiscountPolicy discount = new HappyHoursDiscount(clock);
         Order order = new Order(orderItems, discount, delivery);
         //When, Then
-        Assertions.assertEquals(0, BigDecimal.valueOf(423.5).compareTo(calculator.calculate(order)));
+        Assertions.assertEquals(0, BigDecimal.valueOf(423.50).compareTo(calculator.calculate(order)));
     }
 
     @Test
@@ -51,25 +51,25 @@ class PriceCalculatorTest {
         //Given
         DeliveryMethod delivery = new Courier();
         Clock clock = Clock.fixed(
-                Instant.parse("2026-12-12T16:00:00Z"),
+                Instant.parse("2026-12-12T15:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), clock);
+        DiscountPolicy discount = new HappyHoursDiscount(clock);
         Order order = new Order(orderItems, discount, delivery);
         //When, Then
-        Assertions.assertEquals(0, BigDecimal.valueOf(359.975).compareTo(calculator.calculate(order)));    }
+        Assertions.assertEquals(0, BigDecimal.valueOf(381.15).compareTo(calculator.calculate(order)));    }
 
     @Test
     void shouldCalculatePriceDuringHappyHoursWithPaidDelivery() {
         //Given
         DeliveryMethod delivery = new Drone();
         Clock clock = Clock.fixed(
-                Instant.parse("2026-12-12T16:00:00Z"),
+                Instant.parse("2026-12-12T15:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discount = new HappyHoursDiscount(BigDecimal.valueOf(0.15), clock);
+        DiscountPolicy discount = new HappyHoursDiscount(clock);
         Order order = new Order(orderItems, discount, delivery);
         //When, Then
-        Assertions.assertEquals(0, BigDecimal.valueOf(374.975).compareTo(calculator.calculate(order)));    }
+        Assertions.assertEquals(0, BigDecimal.valueOf(396.15).compareTo(calculator.calculate(order)));    }
 
 }

@@ -7,11 +7,11 @@ import java.time.Clock;
 import java.time.LocalTime;
 
 public class HappyHoursDiscount implements DiscountPolicy {
-    private final BigDecimal percentageDiscount;
+
+    private static final BigDecimal DISCOUNT_RATE = BigDecimal.valueOf(0.1);
     private final Clock clock;
 
-    public HappyHoursDiscount(BigDecimal percentageDiscount, Clock clock) {
-        this.percentageDiscount = percentageDiscount;
+    public HappyHoursDiscount(Clock clock) {
         this.clock = clock;
     }
 
@@ -20,10 +20,10 @@ public class HappyHoursDiscount implements DiscountPolicy {
     public BigDecimal apply(Order order) {
         BigDecimal originalPrice = order.getCheck();
         LocalTime now = LocalTime.now(clock);
-        if (!now.isBefore(LocalTime.of(15, 0)) && now.isBefore(LocalTime.of(17, 0))) {
-            return originalPrice.subtract(originalPrice.multiply(percentageDiscount));
+        if (!now.isBefore(LocalTime.of(14, 0)) && now.isBefore(LocalTime.of(16, 0))) {
+            return originalPrice.multiply(DISCOUNT_RATE);
         }
-        return originalPrice;
+        return BigDecimal.ZERO;
     }
 
 }

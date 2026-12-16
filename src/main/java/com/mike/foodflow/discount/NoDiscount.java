@@ -6,6 +6,6 @@ import java.math.BigDecimal;
 public class NoDiscount implements DiscountPolicy{
     @Override
     public BigDecimal apply(Order order) {
-        return order.getCheck();
+        return BigDecimal.ZERO;
     }
 }

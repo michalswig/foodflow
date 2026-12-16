@@ -6,12 +6,10 @@ import java.math.BigDecimal;
 
 public class PriceCalculator {
 
-
     public BigDecimal calculate(Order order) {
         BigDecimal deliveryCost = order.getDeliveryMethod().getCost(order);
-        BigDecimal finalPrice = order.getDiscountPolicy().apply(order);
-        finalPrice = finalPrice.add(deliveryCost);
-        return finalPrice;
+        BigDecimal discount = order.getDiscountPolicy().apply(order);
+        return order.getCheck().subtract(discount).add(deliveryCost);
     }
 
 }

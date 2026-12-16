@@ -53,7 +53,7 @@ class OrderServiceTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
         DeliveryMethod deliveryMethod = new Drone();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         //When
@@ -82,7 +82,7 @@ class OrderServiceTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
         DeliveryMethod deliveryMethod = new Pickup();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         Order savedOrder = orderService.placeOrder(order);
@@ -102,7 +102,7 @@ class OrderServiceTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
         DeliveryMethod deliveryMethod = new Drone();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         Order savedOrder = orderService.placeOrder(order);
@@ -122,7 +122,7 @@ class OrderServiceTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
         DeliveryMethod deliveryMethod = new Pickup();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         Order savedOrder = orderService.placeOrder(order);
@@ -140,7 +140,7 @@ class OrderServiceTest {
                 Instant.parse("2026-12-12T16:00:00Z"),
                 ZoneOffset.UTC
         );
-        DiscountPolicy discountPolicy = new HappyHoursDiscount(BigDecimal.valueOf(0.10), clock);
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
         DeliveryMethod deliveryMethod = new Courier();
         Order order = new Order(items, discountPolicy, deliveryMethod);
         Order savedOrder = orderService.placeOrder(order);
