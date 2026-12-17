@@ -28,8 +28,8 @@ public class FoodflowApplication {
     public static void main(String[] args) {
         SpringApplication.run(FoodflowApplication.class, args);
 
-        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
-        MenuItem colaDrink = new Drink("Cola", BigDecimal.valueOf(70), 300);
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 1500);
+        MenuItem colaDrink = new Drink("Cola", BigDecimal.valueOf(70), 300, 1500);
         MenuItem comboSet = new ComboSet(List.of(chickenDish, colaDrink));
 
         OrderItem chickens = new OrderItem(chickenDish, 3);

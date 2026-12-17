@@ -29,4 +29,13 @@ public class ComboSet extends MenuItem {
         return String.join("\n", dishes);
     }
 
+    @Override
+    public int getWeight() {
+        int result = 0;
+        for (MenuItem menuItem : menuList) {
+            result = result + menuItem.getWeight();
+        }
+        return result;
+    }
+
 }

@@ -10,4 +10,6 @@ public interface DeliveryMethod {
     int getEstimatedMinutes();
 
     boolean supportsCashPayment();
+
+    boolean supports(Order order);
 }

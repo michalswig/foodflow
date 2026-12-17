@@ -2,6 +2,8 @@ package com.mike.foodflow.service;
 
 import com.mike.foodflow.calculator.DefaultPriceCalculator;
 import com.mike.foodflow.calculator.PriceCalculator;
+import com.mike.foodflow.delivery.DeliveryMethod;
+import com.mike.foodflow.delivery.Drone;
 import com.mike.foodflow.enums.OrderStatus;
 import com.mike.foodflow.model.Order;
 import com.mike.foodflow.model.PaymentResult;
@@ -27,6 +29,9 @@ public class OrderService {
     public Order placeOrder(Order order) {
         if (order == null) {
             throw new IllegalArgumentException("order can not be null");
+        }
+        if (!order.getDeliveryMethod().supports(order)){
+            throw new IllegalArgumentException("Delivery method does not support this order");
         }
         return repository.save(order);
     }

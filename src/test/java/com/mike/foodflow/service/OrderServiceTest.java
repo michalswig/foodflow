@@ -18,6 +18,7 @@ import com.mike.foodflow.payment.CashPayment;
 import com.mike.foodflow.payment.PaymentMethod;
 import com.mike.foodflow.repository.InMemoryOrder;
 import com.mike.foodflow.repository.OrderRepository;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -76,7 +77,7 @@ class OrderServiceTest {
     @Test
     void shouldChangeStatusToPaidWhenPaymentSucceeds() {
         //Given
-        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 1500);
         List<OrderItem> items = List.of(new OrderItem(chickenDish, 2));
         Clock clock = Clock.fixed(
                 Instant.parse("2026-12-12T16:00:00Z"),
@@ -96,7 +97,7 @@ class OrderServiceTest {
     @Test
     void shouldKeepNewStatusWhenPaymentFails() {
         //Given
-        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 700);
         List<OrderItem> items = List.of(new OrderItem(chickenDish, 2));
         Clock clock = Clock.fixed(
                 Instant.parse("2026-12-12T16:00:00Z"),
@@ -113,10 +114,11 @@ class OrderServiceTest {
         assertFalse(checkout);
         assertEquals(OrderStatus.NEW, savedOrder.getStatus());
     }
+
     @Test
     void shouldThrowExceptionWhenOrderIsAlreadyPaid() {
         //Given
-        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 1500);
         List<OrderItem> items = List.of(new OrderItem(chickenDish, 2));
         Clock clock = Clock.fixed(
                 Instant.parse("2026-12-12T16:00:00Z"),
@@ -134,7 +136,7 @@ class OrderServiceTest {
     @Test
     void shouldRejectCashPaymentWithCourierDelivery() {
         //Given
-        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false);
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 1500);
         List<OrderItem> items = List.of(new OrderItem(chickenDish, 2));
         Clock clock = Clock.fixed(
                 Instant.parse("2026-12-12T16:00:00Z"),
@@ -147,6 +149,59 @@ class OrderServiceTest {
         //When, Then
         assertThrows(IllegalArgumentException.class, () -> orderService.checkout(savedOrder.getId(), new CashPayment()));
         assertEquals(OrderStatus.NEW, savedOrder.getStatus());
+    }
+
+    @Test
+    void shouldAcceptOrderBelowWeightLimit() {
+        //Given
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 1999);
+        List<OrderItem> items = List.of(new OrderItem(chickenDish, 1));
+        Clock clock = Clock.fixed(
+                Instant.parse("2026-12-12T16:00:00Z"),
+                ZoneOffset.UTC
+        );
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
+        DeliveryMethod deliveryMethod = new Drone();
+        Order order = new Order(items, discountPolicy, deliveryMethod);
+        //When
+        Order placeOrder = orderService.placeOrder(order);
+        // Then
+        Assertions.assertEquals(1999, placeOrder.getTotalWeight());
+    }
+
+    @Test
+    void shouldAcceptOrderAtWeightLimit() {
+        //Given
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 2000);
+        List<OrderItem> items = List.of(new OrderItem(chickenDish, 1));
+        Clock clock = Clock.fixed(
+                Instant.parse("2026-12-12T16:00:00Z"),
+                ZoneOffset.UTC
+        );
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
+        DeliveryMethod deliveryMethod = new Drone();
+        Order order = new Order(items, discountPolicy, deliveryMethod);
+        //When
+        Order placeOrder = orderService.placeOrder(order);
+        // Then
+        Assertions.assertEquals(2000, placeOrder.getTotalWeight());
+
+    }
+
+    @Test
+    void shouldRejectOrderAboveWeightLimit() {
+        //Given
+        MenuItem chickenDish = new Dish("Chicken", BigDecimal.valueOf(35), false, 2001);
+        List<OrderItem> items = List.of(new OrderItem(chickenDish, 1));
+        Clock clock = Clock.fixed(
+                Instant.parse("2026-12-12T16:00:00Z"),
+                ZoneOffset.UTC
+        );
+        DiscountPolicy discountPolicy = new HappyHoursDiscount(clock);
+        DeliveryMethod deliveryMethod = new Drone();
+        Order order = new Order(items, discountPolicy, deliveryMethod);
+        //When, Then
+        assertThrows(IllegalArgumentException.class, () -> orderService.placeOrder(order));
     }
 
 }

@@ -19,4 +19,9 @@ public class Pickup implements DeliveryMethod {
     public boolean supportsCashPayment() {
         return true;
     }
+
+    @Override
+    public boolean supports(Order order) {
+        return true;
+    }
 }

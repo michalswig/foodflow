@@ -24,4 +24,10 @@ public class Drone implements DeliveryMethod, Trackable {
     public void getTrackingInfo() {
 
     }
+
+    @Override
+    public boolean supports(Order order) {
+        return order.getTotalWeight() <= 2000;
+    }
+
 }

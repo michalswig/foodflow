@@ -6,18 +6,23 @@ public class Dish extends SingleMenuItem {
 
     private final boolean isVegetarian;
 
-    public Dish(String name, BigDecimal basePrice, boolean isVegetarian) {
-        super(name, basePrice);
+    public Dish(String name, BigDecimal basePrice, boolean isVegetarian, int weight) {
+        super(name, basePrice, weight);
         this.isVegetarian = isVegetarian;
+    }
+
+    public boolean isVegetarian() {
+        return isVegetarian;
     }
 
     @Override
     public BigDecimal getPrice() {
-        return basePrice;
+        return getBasePrice();
     }
 
     @Override
     public String getDescription() {
-        return name;
+        return getName();
     }
+
 }

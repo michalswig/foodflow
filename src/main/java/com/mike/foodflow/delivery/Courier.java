@@ -24,6 +24,11 @@ public class Courier implements DeliveryMethod, Trackable {
     }
 
     @Override
+    public boolean supports(Order order) {
+        return true;
+    }
+
+    @Override
     public void getTrackingInfo() {
 
     }

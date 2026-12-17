@@ -34,6 +34,12 @@ public class Order {
         }
     }
 
+    public int getTotalWeight() {
+        return items.stream()
+                .mapToInt(i -> i.menuItem().getWeight() * i.quantity())
+                .sum();
+    }
+
     public BigDecimal getCheck() {
         return items.stream()
                 .map(x -> x.menuItem().getPrice().multiply(BigDecimal.valueOf(x.quantity())))
@@ -83,14 +89,15 @@ public class Order {
         }
     }
 
-    public OrderStatus getNextStatus(){
+    public OrderStatus getNextStatus() {
         return this.state.getNextStatus();
     }
 
     public OrderStatus getStatus() {
         return this.status;
     }
-    public Long getId(){
+
+    public Long getId() {
         return this.id;
     }
 
