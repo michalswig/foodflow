@@ -12,6 +12,7 @@ import com.mike.foodflow.observer.KitchenDisplay;
 import com.mike.foodflow.observer.OrderObserver;
 import com.mike.foodflow.observer.SmsNotifier;
 import com.mike.foodflow.payment.BlikPayment;
+import com.mike.foodflow.payment.PaymentFactory;
 import com.mike.foodflow.printer.ReceiptPrinter;
 import com.mike.foodflow.repository.InMemoryOrder;
 import com.mike.foodflow.repository.OrderRepository;
@@ -47,7 +48,7 @@ public class FoodflowApplication {
         List<OrderObserver> observers = List.of(new EmailNotifier(), new KitchenDisplay(), new SmsNotifier());
         OrderService service = new OrderService(repo, calculator, observers);
         Order placeOrder = service.placeOrder(order);
-        service.checkout(placeOrder.getId(), new BlikPayment("123456"));
+        service.checkout(placeOrder.getId(), PaymentFactory.create("BLIK", null, "123456"));
         service.advanceStatus(placeOrder.getId());
         service.advanceStatus(placeOrder.getId());
         service.advanceStatus(placeOrder.getId());
