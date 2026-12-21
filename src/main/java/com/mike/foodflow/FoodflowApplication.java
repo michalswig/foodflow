@@ -28,7 +28,9 @@ public class FoodflowApplication {
     public static void main(String[] args) {
         SpringApplication.run(FoodflowApplication.class, args);
 
-        MenuItem pizza = new Dish("pizza", BigDecimal.valueOf(32), true, 400);
+        MenuItem pizzaItem = new Dish("pizza", BigDecimal.valueOf(32), true, 400);
+        MenuItem pizzaCheese = new ExtraCheese(pizzaItem);
+        MenuItem pizza = new ExtraSauce(pizzaCheese);
         MenuItem smallCola = new Drink("smallCola", BigDecimal.valueOf(8), 330, 350);
         MenuItem largeCola = new Drink("largeCola", BigDecimal.valueOf(10), 1000, 1050);
         MenuItem familySet = new ComboSet(List.of(pizza, pizza, largeCola));
