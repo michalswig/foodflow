@@ -7,10 +7,7 @@ import com.mike.foodflow.delivery.DeliveryMethod;
 import com.mike.foodflow.discount.DiscountPolicy;
 import com.mike.foodflow.discount.PercentageDiscount;
 import com.mike.foodflow.model.*;
-import com.mike.foodflow.observer.EmailNotifier;
-import com.mike.foodflow.observer.KitchenDisplay;
-import com.mike.foodflow.observer.OrderObserver;
-import com.mike.foodflow.observer.SmsNotifier;
+import com.mike.foodflow.observer.*;
 import com.mike.foodflow.payment.BlikPayment;
 import com.mike.foodflow.payment.PaymentFactory;
 import com.mike.foodflow.printer.ReceiptPrinter;
@@ -45,7 +42,8 @@ public class FoodflowApplication {
         Order order = new Order(List.of(colaOrder, familySetOrder), discount, delivery);
         OrderRepository repo = new InMemoryOrder();
         PriceCalculator calculator = new DefaultPriceCalculator();
-        List<OrderObserver> observers = List.of(new EmailNotifier(), new KitchenDisplay(), new SmsNotifier());
+        LoyaltyPointsObserver loyalty = new LoyaltyPointsObserver(calculator);
+        List<OrderObserver> observers = List.of(new EmailNotifier(), new KitchenDisplay(), new SmsNotifier(), loyalty);
         OrderService service = new OrderService(repo, calculator, observers);
         Order placeOrder = service.placeOrder(order);
         service.checkout(placeOrder.getId(), PaymentFactory.create("BLIK", null, "123456"));
@@ -55,7 +53,7 @@ public class FoodflowApplication {
 
         ReceiptPrinter printer = new ReceiptPrinter(calculator);
         printer.printReceipt(placeOrder);
-
+        System.out.println("Dodane punkty: " + loyalty.getPoints());
 
     }
 
